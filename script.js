@@ -84,7 +84,7 @@ saveButton.addEventListener("click", function () {
 
 
     const taskName = taskNameInput.value.trim();
-    const taskCategory = CategoryInput.value;
+    const taskCategory = categoryInput.value;
 
     if (taskName === "") {
         return;
