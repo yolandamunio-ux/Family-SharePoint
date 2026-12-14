@@ -397,6 +397,10 @@ footer a:hover {
 /*PHONE / SMALL SCREEn*/
 
 @media (max-width: 900px) {
+    .hub-title {
+    top: 0;
+    left: 0;
+}
 
     .dashboard {
         grid-template-columns: 1fr;
