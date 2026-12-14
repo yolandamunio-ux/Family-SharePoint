@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html <html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cloe and Yoyo Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- SMALL MENU -->
+    <nav class="side-menu">
+
+
+
+        <a href="#week">▦ Week</a>
+
+        <!--id created for notes pop up!-->
+        <a href="#" id="notes-button">◇ Notes</a>
+
+    </nav>
+    <!-- HERO / TOP AREA -->
+
+    <header class="hero">
+
+        <img class="hero-image" src="images/Fiodor.jpg" alt="Hero artwork">
+
+        <div class="hero-text">
+
+            <span class="ornament">†</span>
+
+            <h1 class="hub-title">CLOE & YOYO</h1>
+
+            <p class="japanese">
+                共に、少しだけましな明日へ
+                <!--  /*together towards a better tomorrow*/-->
+            </p>
+
+            <p class="subtitle">
+                OUR DAILY HUB
+            </p>
+
+        </div>
+
+        <!-- image in the top?? -->
+
+        <!-- TODAY change the hard code -->
+        <div class="today-bar" id="today">
+            <!-- id needs to be inside the P! pay atention to <> -->
+            <p id="current-date"></p>
+
+            <blockquote>
+                “Not everything that is real is visible.”
+            </blockquote>
+
+        </div>
+
+        <!-- MAIN CARDS -->
+        <main class="dashboard" id="tasks">
+
+
+            <!-- YOYO -->
+            <section class="card yoyo-card">
+
+                <div class="card-title">
+
+                    <h2>YOYO</h2>
+
+                    <p>CREATING · MOVING · GROWTH</p>
+
+                </div>
+
+
+                <div class="card-image">
+
+                    <img src="images/Gin.jpg" alt="Gin artwork">
+
+                </div>
+
+
+                <div class="card-content">
+
+                    <h3>♟ Software Development</h3>
+
+                    <ul>
+
+                        <li id="university">
+                            University work
+                            <ul class="subtask-list"></ul>
+                        </li>
+                    </ul>
+
+                    <li id="java">
+                        Java study
+                        <ul class="subtask-list"></ul>
+                    </li>
+
+                    <li id="haskell">
+                        Haskell study
+                        <ul class="subtask-list"></ul>
+                    </li>
+                    <h3>△ Workout</h3>
+
+                    <ul>
+                        <li id="climbing">
+                            Climbing
+                            <ul class="subtask-list"></ul>
+                        </li>
+                        <li id="Strength">
+                            Strength
+                            <ul class="subtask-list"></ul>
+                        </li>
+                        <li id="Mobility">
+                            Mobility / Recovery
+                            <ul class="subtask-list"></ul>
+                        </li>
+                        <h3>Independent</h3>
+
+                        <ul id="yoyo-independent" class="subtask-list">
+                        </ul>
+                    </ul>
+                    <!--the id has to match on js and html , that is why pop up was not working! -->
+                    <button class="add-task" id="yoyo-add-button">
+                        + Add task
+                    </button>
+
+                </div>
+
+
+                <p class="card-quote">
+                    “Quiet progress is still progress.”
+                </p>
+
+            </section>
+
+
+
+            <!-- CLOE -->
+            <section class="card cloe-card">
+
+                <div class="card-title">
+
+                    <h2>CLOE</h2>
+
+                    <p>SCHOOL · CREATIVITY · FUTURE</p>
+
+                </div>
+
+
+                <div class="card-image">
+
+                    <img src="images/Kyoka.jpg" alt="Kyoka artwork">
+
+                </div>
+
+
+                <div class="card-content">
+
+                    <h3>✦ Learning and Laughing </h3>
+
+                    <ul>
+                        <li>School</li>
+                        <li>Homework</li>
+                        <li>Study session</li>
+                        <li>Drama</li>
+                        <li>Computing</li>
+                        <li>Korean</li>
+                    </ul>
+
+                    <button class="add-task" id=" cloe-modal">
+                        + Add task
+                    </button>
+
+                </div>
+
+
+                <p class="card-quote">
+                    “Even in the dark, there are things worth protecting.”
+                </p>
+
+            </section>
+
+
+
+            <!-- POTATO TASKS -->
+            <section class="card potato-card">
+
+                <div class="card-title">
+
+                    <h2>POTATO TASKS</h2>
+
+                    <p>HOME · LIFE · TOGETHER</p>
+
+                </div>
+
+
+                <div class="card-image">
+
+                    <img src="images/fox2.jpg" alt="fox2 artwork">
+
+                </div>
+
+
+                <div class="card-content">
+
+                    <h3>⌂ Home</h3>
+
+                    <ul>
+                        <li>Shopping</li>
+                        <li>Appointments</li>
+                        <li>House chores</li>
+                    </ul>
+
+                    <button class="add-task" id=" potato-add-button">
+                        + Add task
+                    </button>
+
+                </div>
+
+
+                <p class="card-quote">
+                    “A calmer home creates a kinder day.”
+                </p>
+
+            </section>
+
+        </main>
+
+
+        <!-- pop up not working review later-fixed Id was not matching -->
+
+        <div id="task-modal" class="modal">
+
+            <div class="modal-box">
+
+                <button id="close-modal" class="close-modal">×</button>
+
+                <h2>Add Task</h2>
+
+                <label for="task-name">What needs doing?</label>
+
+                <input id="task-name" type="text" placeholder="e.g. Java coursework">
+
+                <label for="task-category">Add under:</label>
+
+                <select id="task-category">
+                    <option value="java">Java</option>
+                    <option value="haskell">Haskell</option>
+                    <option value="university">University</option>
+                    <option value="climbing">Climbing</option>
+                    <option value="yoyo-independent">Independent</option>
+                </select>
+
+                <button id="save-task">Add task</button>
+
+            </div>
+
+        </div>
+        <!--notes: pop up!!-->
+        <div id="notes-modal" class="notes-modal">
+
+            <div class="notes-cloud">
+
+                <button id="close-notes" class="close-notes">×</button>
+
+                <h2>Cloe & Yoyo Notes</h2>
+
+                <div id="notes-messages">
+                </div>
+                <!-- textarea allows for long messages, task<input> doesn't -->
+                <textarea id="note-input" placeholder="Leave a message..."></textarea>
+                <div class="note-buttons">
+
+                    <button id="yoyo-note">
+                        Yoyo note
+                    </button>
+                    <button id="cloe-note">
+                        Cloe note
+                    </button>
+
+                </div>
+
+            </div>
+
+            <script src="script.js"></script>
+
+</body>
+
+</html>

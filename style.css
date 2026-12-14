@@ -1,0 +1,771 @@
+/* CLOE & YOYO HUB */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 28px;
+
+    background:
+        radial-gradient(circle at 70% 10%, #33101e 0%, transparent 30%),
+        linear-gradient(135deg, #08070a, #120a10 55%, #090709);
+
+    color: #eee4e5;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+
+/*  SMALL TOP-LEFT MENU */
+
+.side-menu {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+
+    width: 125px;
+    padding: 12px;
+
+    background: rgba(12, 7, 10, 0.92);
+
+    border: 1px solid #622337;
+    border-radius: 4px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+
+    z-index: 10;
+}
+
+.side-menu a {
+    display: block;
+
+    padding: 8px 5px;
+
+    color: #d7bec5;
+    text-decoration: none;
+
+    font-size: 13px;
+
+    transition: 0.25s;
+}
+
+.side-menu a:hover {
+    color: white;
+
+    background: #7f1734;
+
+    transform: translateX(4px);
+}
+
+
+/* HERO*/
+
+.hub-title {
+    position: relative;
+
+    top: -400px;
+    left: 150px;
+
+    margin: 10px 0;
+
+    font-size: clamp(38px, 8vw, 70px);
+    font-weight: normal;
+    letter-spacing: 7px;
+
+    color: #f3e8ea;
+    opacity: 0.5;
+    z-index: 200;
+}
+
+.hero {
+    position: relative;
+
+    min-height: 250px;
+    width: 100%;
+
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-bottom: 1px solid #8c1837;
+
+    margin-bottom: 0;
+
+    background:
+        linear-gradient(90deg,
+            rgba(13, 9, 13, 0.95),
+            rgba(60, 9, 27, 0.35),
+            rgba(13, 9, 13, 0.95));
+}
+
+.hero-text {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+
+.ornament {
+    color: #be3152;
+    font-size: 25px;
+}
+
+.hero h1:not(.hub-title) {
+    margin: 10px 0;
+
+    font-size: clamp(38px, 5vw, 70px);
+
+    font-weight: normal;
+
+    letter-spacing: 7px;
+
+    color: #f3e8ea;
+
+    text-shadow:
+        0 0 25px rgba(177, 27, 65, 0.45);
+}
+
+.japanese {
+    color: #c9b0b7;
+    letter-spacing: 3px;
+}
+
+.subtitle {
+    color: #9c727c;
+
+    font-size: 12px;
+
+    letter-spacing: 8px;
+}
+
+
+/*TODAY*/
+
+.today-bar {
+    text-align: center;
+
+    padding: 18px;
+
+    margin-bottom: 30px;
+
+    border-bottom: 1px solid #482331;
+}
+
+.today-bar p {
+    color: #bd7a8a;
+
+    font-size: 12px;
+
+    letter-spacing: 4px;
+}
+
+.today-bar blockquote {
+    color: #d6c4c7;
+
+    font-style: italic;
+}
+
+
+/* 3-CARD DASHBOARD */
+
+.dashboard {
+    max-width: 1400px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, 1.15fr);
+
+    gap: 18px;
+
+    align-items: stretch;
+}
+
+
+/*CARD */
+
+.card {
+    position: relative;
+    overflow: hidden;
+    min-height: 560px;
+    padding: 30px;
+
+    background:
+        linear-gradient(145deg,
+            rgba(36, 19, 26, 0.97),
+            rgba(15, 12, 16, 0.98));
+
+    border: 1px solid #663044;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55),
+        inset 0 0 40px rgba(140, 20, 50, 0.06);
+
+    transition: transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+
+    border-color: #bf3155;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.7),
+        0 0 25px rgba(169, 22, 59, 0.20);
+}
+
+
+/* individual colours */
+
+.yoyo-card {
+    border-top: 3px solid #b91840;
+}
+
+.cloe-card {
+    border-top: 3px solid #7b315f;
+}
+
+.potato-card {
+    border-top: 3px solid #8c5b4c;
+}
+
+
+/* CARD TITLES*/
+
+.card-title h2 {
+    margin: 0;
+
+    font-size: 34px;
+
+    font-weight: normal;
+
+    letter-spacing: 3px;
+}
+
+.yoyo-card .card-title h2 {
+    color: #f05472;
+}
+
+.cloe-card .card-title h2 {
+    color: #c987b5;
+}
+
+.potato-card .card-title h2 {
+    color: #d8a28d;
+}
+
+.card-title p {
+    color: #a77a86;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid #4d2935;
+}
+
+
+/* TASKS*/
+
+h3 {
+    margin-top: 28px;
+
+    color: #eadadd;
+
+    font-weight: normal;
+
+    letter-spacing: 1px;
+}
+
+ul {
+    padding: 0;
+
+    list-style: none;
+}
+
+li {
+    margin: 9px 0;
+
+    padding: 11px 12px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    border-left: 2px solid #7f394c;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+li:hover {
+    transform: translateX(6px);
+
+    background: rgba(181, 24, 63, 0.18);
+
+    border-left: 5px solid #d32650;
+}
+
+
+/* completed task */
+
+.completed {
+    opacity: 0.35;
+
+    text-decoration: line-through;
+}
+
+
+/* BUTTONS */
+
+.add-task {
+    margin-top: 10px;
+
+    padding: 8px 14px;
+
+    color: #d9bdc4;
+    background: transparent;
+
+    border: 1px solid #743248;
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.add-task:hover {
+    color: white;
+
+    background: #901c3b;
+
+    border-color: #d52d54;
+}
+
+
+/*QUOTES*/
+
+.card-quote {
+    margin-top: 35px;
+
+    text-align: center;
+
+    color: #a96a7a;
+
+    font-style: italic;
+    font-size: 14px;
+    opacity: 1;
+}
+
+
+/* BOTTOM MENU */
+
+footer {
+    margin: 35px auto 5px;
+
+    text-align: center;
+
+    max-width: 500px;
+
+    border-top: 1px solid #542535;
+
+    padding-top: 15px;
+}
+
+footer a {
+    color: #9f7881;
+
+    text-decoration: none;
+
+    margin: 0 18px;
+
+    font-size: 13px;
+}
+
+footer a:hover {
+    color: #e83d65;
+}
+
+
+/*PHONE / SMALL SCREEn*/
+
+@media (max-width: 900px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .side-menu {
+        position: static;
+
+        width: 100%;
+
+        display: flex;
+
+        justify-content: center;
+
+        gap: 10px;
+
+        margin-bottom: 15px;
+    }
+
+    .side-menu a {
+        display: inline-block;
+    }
+
+    .hero {
+        min-height: 200px;
+    }
+
+    .card {
+        min-height: auto;
+    }
+}
+
+.card-image {
+    height: 190px;
+    margin: 15px -30px 20px -30px;
+    overflow: hidden;
+    position: relative;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+
+    opacity: 0.65;
+
+    filter: contrast(1.15) saturate(0.8);
+
+    transition: transform 0.5s ease,
+        opacity 0.5s ease,
+        filter 0.5s ease;
+}
+
+/* dark fade over the image */
+
+.card-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(to bottom,
+            rgba(18, 8, 13, 0.05),
+            rgba(18, 8, 13, 0.25),
+            rgba(18, 8, 13, 0.95));
+
+    pointer-events: none;
+}
+
+/* When you hover over the card */
+
+.card:hover .card-image img {
+    transform: scale(1.06);
+
+    opacity: 0.9;
+
+    filter: contrast(1.2) saturate(1.15);
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+
+    width: 55%;
+    height: 90%;
+
+    object-fit: cover;
+    object-position: center 25%;
+
+    opacity: 0.50;
+
+    filter: contrast(1.15) saturate(0.85);
+
+    transition: transform 0.7s ease,
+        opacity 0.7s ease;
+}
+
+
+/* dark gradient for readable title */
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(to bottom,
+            rgba(8, 5, 8, 0.05),
+            rgba(8, 5, 8, 0.15),
+            rgba(8, 5, 8, 0.30));
+
+    pointer-events: none;
+}
+
+.subtask {
+    margin: 6px 0 3px 22px;
+    padding: 6px 10px;
+
+    font-size: 13px;
+
+    border-left: 1px solid #a44a63;
+
+    background: rgba(255, 255, 255, 0.025);
+}
+
+/* ADD TASK POPUP */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+
+    background: rgba(5, 3, 6, 0.75);
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 1000;
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-box {
+    position: relative;
+
+    width: min(420px, 90%);
+    padding: 32px;
+
+    background: linear-gradient(145deg,
+            #28131d,
+            #120d12);
+
+    border: 1px solid #a52b4c;
+    border-top: 3px solid #d32c52;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.75),
+        0 0 30px rgba(190, 30, 70, 0.20);
+
+    color: #eadde1;
+}
+
+.modal-box h2 {
+    margin-top: 0;
+    color: #ee7994;
+}
+
+.modal-box label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 6px;
+}
+
+.modal-box input,
+.modal-box select {
+    width: 100%;
+    padding: 11px;
+
+    background: #110c10;
+    color: #eadde1;
+
+    border: 1px solid #683044;
+
+    font-family: inherit;
+}
+
+#save-task {
+    width: 100%;
+
+    margin-top: 22px;
+    padding: 11px;
+
+    background: #811a39;
+    color: white;
+
+    border: 1px solid #c52d53;
+
+    cursor: pointer;
+}
+
+.close-modal {
+    position: absolute;
+
+    top: 10px;
+    right: 12px;
+
+    border: none;
+    background: transparent;
+
+    color: #bda4aa;
+
+    font-size: 25px;
+
+    cursor: pointer;
+}
+
+/*pop up for notes: cloud shape - keep colour armony*/
+
+.notes-modal {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(5, 3, 6, 0.65);
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 1100;
+}
+
+.notes-modal.open {
+    display: flex;
+}
+
+.notes-cloud {
+    position: relative;
+
+    width: min(500px, 88%);
+    min-height: 330px;
+
+    padding: 45px;
+
+    background:
+        radial-gradient(circle at 15% 15%, #eee7ef 0 60px, transparent 62px),
+        radial-gradient(circle at 40% 5%, #e4dae6 0 80px, transparent 82px),
+        radial-gradient(circle at 70% 10%, #eee7ef 0 75px, transparent 77px),
+        radial-gradient(circle at 90% 25%, #e0d4e2 0 65px, transparent 67px),
+        #eadbeb;
+
+    border-radius: 45% 55% 48% 52% / 35% 40% 60% 65%;
+
+    color: #28131d;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.7),
+        0 0 30px rgba(165, 43, 76, 0.25);
+}
+
+.notes-cloud h2 {
+    text-align: center;
+
+    color: #821767;
+
+    letter-spacing: 2px;
+}
+
+#note-input {
+    width: 100%;
+    min-height: 90px;
+
+    margin-top: 20px;
+    padding: 12px;
+    /*allows note pop to grow */
+    resize: vertical;
+
+    background: rgba(255, 255, 255, 0.6);
+
+    border: 1px solid #a96d83;
+
+    color: #28131d;
+
+    font-family: inherit;
+}
+
+#leave-note {
+    display: block;
+
+    margin: 15px auto 0;
+    padding: 9px 20px;
+
+    background: #821767;
+    color: white;
+
+    border: 1px solid #a83a5d;
+
+    cursor: pointer;
+}
+
+.close-notes {
+    position: absolute;
+
+    top: 20px;
+    right: 30px;
+
+    border: none;
+    background: transparent;
+
+    color: #821767;
+
+    font-size: 25px;
+
+    cursor: pointer;
+}
+
+.note-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.note-buttons button {
+
+    padding: 8px 10px;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* Same crimson family as YOYO */
+#yoyo-note {
+    background: #b91840;
+}
+
+/* Same purple family as CLOE */
+#cloe-note {
+    background: #7b315f;
+}
+
+.yoyo-name {
+    color: #f05472;
+    font-weight: bold;
+}
+
+.cloe-name {
+    color: #c987b5;
+    font-weight: bold;
+}
+
+#notes-messages p {
+    margin: 8px 0;
+}
+
+.delete-note {
+    margin-left: 10px;
+    padding: 0 4px;
+
+    background: transparent;
+    border: none;
+
+    color: #821767;
+    font-size: 18px;
+
+    cursor: pointer;
+}
+
+.delete-note:hover {
+    color: #d32650;
+}
