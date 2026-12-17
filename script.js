@@ -187,3 +187,128 @@ yoyoNoteButton.addEventListener("click", function () {
 cloeNoteButton.addEventListener("click", function () {
     addNote("Cloe", "cloe-name");
 });
+
+//week diary
+//find the element from html
+const weekButton = document.querySelector("#week-button");
+const weekModal = document.querySelector("#week-modal");
+const closeWeekButton = document.querySelector("#close-week");
+const weekBody = document.querySelector("#week-body");
+const diaryWriter = document.querySelector("#diary-writer");
+const dayNames = ["Monday", "Tuesday", "Wednesday", " Thursday", "Friday", "Saturday", "Sunday"];
+
+//close button when clicking
+closeWeekButton.addEventListener("click", function () {
+    weekModal.classList.remove("open");
+});
+//read diary or start empty
+function loadDiary() {
+    try {
+        return JSON.parse(localStorage.getItem("weekDiary")) || {};
+    } catch (error) { };
+}
+
+// save diary to browser
+function saveDiary(diary) {
+    try {
+        localStorage.setItem("weekDiary", JSON.stringify(diary));
+    } catch (error) {
+        //if no storage entry does not stay
+    }
+}
+//find the monday of this week. 
+function getMonday(date) {
+    const monday = new Date(date);
+    const day = monday.getDay();  //0= Sunday, 1= Monday...
+    const diff = (day === 0) ? -6 : 1 - day;
+    monday.setDate(monday.getDate() + diff);
+    return monday
+}
+//turn date into label saved as key
+function dateKey(date) {
+
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return day + "/" + month + "/" + date.getFullYear();
+}
+//build the rows
+function buildWeek() {
+
+    const diary = loadDiary();
+    const monday = getMonday(new Date());
+    const todayKey = dateKey(new Date());
+
+    weekBody.innerHTML = "";
+
+    for (let i = 0; i < 7; i++) {
+        const day = new Date(monday);
+        day.setDate(monday.getDate() + i);
+
+        const key = dateKey(day);
+        const entries = diary[key] || [];
+
+        const row = document.createElement("tr");
+        if (key === todayKey) {
+            row.classList.add("today-row");
+        }
+        //left cell
+        const nameCell = document.createElement("td");
+        nameCell.classList.add("day-name");
+        nameCell.textContent = dayNames[i] + " " + day.getDate();
+
+        //right cell
+        const entryCell = document.createElement("td");
+
+        entries.forEach(function (entry, index) {
+            const p = document.createElement("p");
+            p.classList.add("diary-entry");
+            const nameSpan = document.createElement("span");
+            nameSpan.textContent = entry.name + ":";
+            nameSpan.classList.add(entry.name === "yoyo" ? "yoyo-name" : "cloe-name");
+
+            const deleteButton = document.createElement("Button");
+            deleteButton.textContent = "x";
+            deleteButton.classList.add("delete-note");
+            deleteButton.addEventListener("click", function () {
+                entries.splice(index, 1); //remove comment
+                diary[key] = entries;
+                saveDiary(diary);
+                buildWeek(); //redo table
+            });
+            p.appendChild(nameSpan);
+            p.appendChild(document.createTextNode(entry.text));
+            p.appendChild(deleteButton);
+            entryCell.appendChild(p);
+        });
+        const input = document.createElement("input");
+        input.type = "text";
+        input.placeholder = "write something ";
+        input.classList.add("diary-input");
+
+        const addButton = document.createElement("button");
+        addButton.textContent = "Add";
+        addButton.classList.add("diary-add");
+        addButton.addEventListener("click", function () {
+            const text = input.value.trim();
+            if (text === "") {
+                return;
+            }
+            entries.push({ name: diaryWriter.value, text: text });
+            diary[key] = entries;
+            saveDiary(diary);
+            buildWeek();
+        })
+        entryCell.appendChild(input);
+        entryCell.appendChild(addButton);
+        row.appendChild(nameCell);
+        row.appendChild(entryCell);
+        weekBody.appendChild(row);
+    }
+}
+//open and close pop up
+weekButton.addEventListener("click", function (event) {
+    event.preventDefault(); //stops "#"link to jump to the top
+    buildWeek();
+    weekModal.classList.add("open");
+
+});

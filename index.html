@@ -16,7 +16,7 @@
     <nav class="side-menu">
 
 
-
+        <!--id creted for week pop up-->
         <a href="#" id="week-button">&#9638; week</a>
 
         <!--id created for notes pop up!-->
@@ -24,7 +24,7 @@
 
     </nav>
     <!-- HERO / TOP AREA -->
-<!-- hero intentionally wraps all the page ( closes automatically at </body>-->
+
     <header class="hero">
 
         <img class="hero-image" src="images/Fiodor.jpg" alt="Hero artwork">
@@ -92,17 +92,12 @@
                             University work
                             <ul class="subtask-list"></ul>
                         </li>
+
+                        <li id="work">
+                            Work projects
+                            <ul class="subtask-list"></ul>
+                        </li>
                     </ul>
-
-                    <li id="java">
-                        Java study
-                        <ul class="subtask-list"></ul>
-                    </li>
-
-                    <li id="haskell">
-                        Haskell study
-                        <ul class="subtask-list"></ul>
-                    </li>
                     <h3>△ Workout</h3>
 
                     <ul>
@@ -248,8 +243,7 @@
                 <label for="task-category">Add under:</label>
 
                 <select id="task-category">
-                    <option value="java">Java</option>
-                    <option value="haskell">Haskell</option>
+                    <option value="work">Work</option>
                     <option value="university">University</option>
                     <option value="climbing">Climbing</option>
                     <option value="yoyo-independent">Independent</option>
@@ -285,8 +279,24 @@
                 </div>
 
             </div>
+        </div>
+        <!--week: pop up-->
+        <div id="week-modal" class="week-modal">
+            <div class="week-box">
+                <button id="close-week" class="close-modal" type="button">×</button>
+                <h2>This Week</h2>
+                <label for="diary-writer">Writing as:</label>
+                <select id="diary-writer">
+                    <option value="Yoyo">Yoyo</option>
+                    <option value="Cloe">Cloe</option>
+                </select>
+                <table class="week-table">
+                    <tbody id="week-body"></tbody> <!--JS fills 7 days-->
+                </table>
+            </div>
 
-            <script src="script.js"></script>
+        </div>
+        <script src="script.js"></script>
 
 </body>
 

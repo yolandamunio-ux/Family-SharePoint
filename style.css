@@ -394,13 +394,13 @@ footer a:hover {
 }
 
 
-/*PHONE / SMALL SCREEn*/
+/*PHONE / SMALL SCREEN*/
 
 @media (max-width: 900px) {
     .hub-title {
-    top: 0;
-    left: 0;
-}
+        top: 0;
+        left: 0;
+    }
 
     .dashboard {
         grid-template-columns: 1fr;
@@ -772,4 +772,102 @@ footer a:hover {
 
 .delete-note:hover {
     color: #d32650;
+}
+
+/*Week pop up*/
+
+/* dark backgroubd hidden at first*/
+.week-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 3, 6, 0.75);
+    align-items: center;
+    justify-content: center;
+    z-index: 1050;
+}
+
+/*JS adds "open", show it in the center*/
+.week-modal.open {
+    display: flex;
+}
+
+/* the box*/
+.week-box {
+    position: relative;
+    width: min(760px, 94%);
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 32px;
+    background: linear-gradient (145deg, #28131d, #120d12);
+    border-top: 3px solid #d32c52;
+    color: #eadde1;
+
+}
+
+/*the this week title*/
+.week-box h2 {
+    margin-top: 0;
+    color: #ee7994;
+    letter-spacing: 2px;
+}
+
+/*the dropdown and the typing boxes*/
+.week-box select,
+.diary-input {
+    padding: 6px;
+    background: #110c10;
+    color: #eadde1;
+    border: 1px solid #683044;
+    font-family: inherit;
+}
+
+/*the table*/
+
+.week-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+/*each cell: spacing and a line between days */
+.week-table td {
+    padding: 12px;
+    border-bottom: 1px solid #4d2935;
+    vertical-align: top;
+}
+
+/*days names*/
+.day-name {
+    width: 130px;
+    color: #bd7a8a;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/*today day*/
+.today-row .day-name {
+    color: #f05472;
+    font-weight: bold;
+}
+
+/*comments written*/
+.diary-entry {
+    margin: 4px 0;
+    font-size: 14px;
+}
+
+/*the typing box, 7-% row/w */
+.diary-input {
+    width: 70%;
+}
+
+/*add button*/
+.diary-add {
+    margin-left: 6px;
+    padding: 6px 10px;
+    background: #811a39;
+    color: white;
+    border: 1px solid #c52d53;
+    cursor: pointer;
 }
